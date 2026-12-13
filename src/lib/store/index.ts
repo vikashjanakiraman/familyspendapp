@@ -6,11 +6,23 @@ let cachedStore: DataStore | null = null;
 let cachedMode: string | null = null;
 
 export function getStore(): DataStore {
-  const supabaseUrl =
-    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const rawUrl = (
+    process.env.SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    ""
+  ).trim();
+  const supabaseServiceKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY || ""
+  ).trim();
 
-  if (supabaseUrl && supabaseServiceKey) {
+  if (rawUrl && supabaseServiceKey) {
+    let supabaseUrl = rawUrl;
+    try {
+      // Strip any accidental path such as /rest/v1 copied from Supabase Data API docs
+      supabaseUrl = new URL(rawUrl).origin;
+    } catch {
+      supabaseUrl = rawUrl.replace(/\/+$/, "");
+    }
     const mode = `supabase:${supabaseUrl}`;
     if (cachedStore && cachedMode === mode) return cachedStore;
     cachedStore = new SupabaseStore(supabaseUrl, supabaseServiceKey);
