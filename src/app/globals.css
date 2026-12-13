@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f6f8f6;
+  --bg-card: #ffffff;
+  --text-primary: #142218;
+  --text-secondary: #526658;
+  --accent-primary: #15803d;
+  --accent-hover: #166534;
+  --accent-soft: #dcfce7;
+  --border-subtle: #e2eae4;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Large touch targets & clean scrollbars for mobile-first comfort */
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}

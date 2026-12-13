@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: familyspend
+    runtime: docker
+    plan: starter
+    disk:
+      name: familyspend-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: FAMILYSPEND_DB_PATH
+        value: /data/familyspend.db
+      - key: FAMILYSPEND_UPLOAD_DIR
+        value: /data/uploads/receipts
